@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { Plus, X, Pencil, Trash2 } from "lucide-react";
 
@@ -11,11 +12,13 @@ interface KelasRow {
     mataPelajaran: string[];
 }
 
-export default function KelasManagementPage() {
+// Komponen utama halaman kelas
+function KelasManagementContent() {
     const [kelasList, setKelasList] = useState<KelasRow[]>([]);
     const [loading, setLoading] = useState(true);
     const [showModal, setShowModal] = useState(false);
     const [editing, setEditing] = useState<KelasRow | null>(null);
+
     const searchParams = useSearchParams();
 
     useEffect(() => {
@@ -27,10 +30,14 @@ export default function KelasManagementPage() {
 
     const fetchKelas = useCallback(async () => {
         setLoading(true);
+
         try {
             const res = await fetch("/api/admin/kelas");
             const data = await res.json();
-            if (data.success) setKelasList(data.kelas);
+
+            if (data.success) {
+                setKelasList(data.kelas);
+            }
         } catch (err) {
             console.error("Fetch kelas error:", err);
         } finally {
@@ -43,12 +50,22 @@ export default function KelasManagementPage() {
     }, [fetchKelas]);
 
     async function handleDelete(id: string, nama: string) {
-        if (!confirm(`Hapus kelas "${nama}"? Tindakan ini tidak bisa dibatalkan.`)) return;
+        if (!confirm(`Hapus kelas "${nama}"? Tindakan ini tidak bisa dibatalkan.`)) {
+            return;
+        }
+
         try {
-            const res = await fetch(`/api/admin/kelas/${id}`, { method: "DELETE" });
+            const res = await fetch(`/api/admin/kelas/${id}`, {
+                method: "DELETE",
+            });
+
             const data = await res.json();
-            if (data.success) fetchKelas();
-            else alert(data.message || "Gagal menghapus kelas");
+
+            if (data.success) {
+                fetchKelas();
+            } else {
+                alert(data.message || "Gagal menghapus kelas");
+            }
         } catch {
             alert("Tidak dapat terhubung ke server");
         }
@@ -58,11 +75,16 @@ export default function KelasManagementPage() {
         <div className="p-8">
             <p className="text-xs text-slate-400">
                 Management <span className="mx-1">›</span>{" "}
-                <span className="text-[#2F5FEA] font-medium">Kelas Management</span>
+                <span className="text-[#2F5FEA] font-medium">
+                    Kelas Management
+                </span>
             </p>
 
             <div className="mt-1 flex items-center justify-between">
-                <h1 className="text-2xl font-bold text-slate-900">Data Kelas</h1>
+                <h1 className="text-2xl font-bold text-slate-900">
+                    Data Kelas
+                </h1>
+
                 <button
                     onClick={() => {
                         setEditing(null);
@@ -78,16 +100,28 @@ export default function KelasManagementPage() {
                 <table className="w-full text-left text-sm">
                     <thead>
                         <tr className="text-xs text-slate-400">
-                            <th className="px-5 py-3 font-medium">NAMA KELAS</th>
-                            <th className="px-5 py-3 font-medium">JURUSAN</th>
-                            <th className="px-5 py-3 font-medium">MATA PELAJARAN</th>
-                            <th className="px-5 py-3 font-medium">ACTIONS</th>
+                            <th className="px-5 py-3 font-medium">
+                                NAMA KELAS
+                            </th>
+                            <th className="px-5 py-3 font-medium">
+                                JURUSAN
+                            </th>
+                            <th className="px-5 py-3 font-medium">
+                                MATA PELAJARAN
+                            </th>
+                            <th className="px-5 py-3 font-medium">
+                                ACTIONS
+                            </th>
                         </tr>
                     </thead>
+
                     <tbody>
                         {loading && (
                             <tr>
-                                <td colSpan={4} className="px-5 py-8 text-center text-slate-400">
+                                <td
+                                    colSpan={4}
+                                    className="px-5 py-8 text-center text-slate-400"
+                                >
                                     Memuat data...
                                 </td>
                             </tr>
@@ -95,24 +129,42 @@ export default function KelasManagementPage() {
 
                         {!loading && kelasList.length === 0 && (
                             <tr>
-                                <td colSpan={4} className="px-5 py-8 text-center text-slate-400">
-                                    Belum ada kelas. Klik "Create New" untuk menambahkan.
+                                <td
+                                    colSpan={4}
+                                    className="px-5 py-8 text-center text-slate-400"
+                                >
+                                    Belum ada kelas. Klik "Create New" untuk
+                                    menambahkan.
                                 </td>
                             </tr>
                         )}
 
                         {!loading &&
                             kelasList.map((k) => (
-                                <tr key={k._id} className="border-t border-slate-50">
-                                    <td className="px-5 py-3 font-medium text-slate-800">{k.namaKelas}</td>
-                                    <td className="px-5 py-3 text-slate-600">
-                                        {k.jurusan || <span className="text-slate-300">-</span>}
+                                <tr
+                                    key={k._id}
+                                    className="border-t border-slate-50"
+                                >
+                                    <td className="px-5 py-3 font-medium text-slate-800">
+                                        {k.namaKelas}
                                     </td>
+
+                                    <td className="px-5 py-3 text-slate-600">
+                                        {k.jurusan || (
+                                            <span className="text-slate-300">
+                                                -
+                                            </span>
+                                        )}
+                                    </td>
+
                                     <td className="px-5 py-3">
                                         <div className="flex flex-wrap gap-1.5">
                                             {k.mataPelajaran.length === 0 && (
-                                                <span className="text-slate-300">-</span>
+                                                <span className="text-slate-300">
+                                                    -
+                                                </span>
                                             )}
+
                                             {k.mataPelajaran.map((m, i) => (
                                                 <span
                                                     key={i}
@@ -123,6 +175,7 @@ export default function KelasManagementPage() {
                                             ))}
                                         </div>
                                     </td>
+
                                     <td className="px-5 py-3">
                                         <div className="flex gap-3">
                                             <button
@@ -134,8 +187,14 @@ export default function KelasManagementPage() {
                                             >
                                                 <Pencil size={16} />
                                             </button>
+
                                             <button
-                                                onClick={() => handleDelete(k._id, k.namaKelas)}
+                                                onClick={() =>
+                                                    handleDelete(
+                                                        k._id,
+                                                        k.namaKelas
+                                                    )
+                                                }
                                                 className="text-slate-400 hover:text-red-500"
                                             >
                                                 <Trash2 size={16} />
@@ -162,6 +221,22 @@ export default function KelasManagementPage() {
     );
 }
 
+// Wrapper Suspense untuk useSearchParams
+export default function KelasManagementPage() {
+    return (
+        <Suspense
+            fallback={
+                <div className="p-8 text-center text-slate-400">
+                    Memuat halaman kelas...
+                </div>
+            }
+        >
+            <KelasManagementContent />
+        </Suspense>
+    );
+}
+
+// Modal tambah dan edit kelas
 function KelasModal({
     initial,
     onClose,
@@ -171,11 +246,18 @@ function KelasModal({
     onClose: () => void;
     onSaved: () => void;
 }) {
-    const [namaKelas, setNamaKelas] = useState(initial?.namaKelas || "");
-    const [jurusan, setJurusan] = useState(initial?.jurusan || "");
+    const [namaKelas, setNamaKelas] = useState(
+        initial?.namaKelas || ""
+    );
+
+    const [jurusan, setJurusan] = useState(
+        initial?.jurusan || ""
+    );
+
     const [mataPelajaran, setMataPelajaran] = useState(
         initial?.mataPelajaran?.join(", ") || ""
     );
+
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
@@ -184,21 +266,34 @@ function KelasModal({
         setLoading(true);
         setError("");
 
-        const payload = { namaKelas, jurusan, mataPelajaran };
-        const url = initial ? `/api/admin/kelas/${initial._id}` : "/api/admin/kelas";
+        const payload = {
+            namaKelas,
+            jurusan,
+            mataPelajaran,
+        };
+
+        const url = initial
+            ? `/api/admin/kelas/${initial._id}`
+            : "/api/admin/kelas";
+
         const method = initial ? "PATCH" : "POST";
 
         try {
             const res = await fetch(url, {
                 method,
-                headers: { "Content-Type": "application/json" },
+                headers: {
+                    "Content-Type": "application/json",
+                },
                 body: JSON.stringify(payload),
             });
+
             const data = await res.json();
+
             if (!data.success) {
                 setError(data.message || "Gagal menyimpan kelas");
                 return;
             }
+
             onSaved();
         } catch {
             setError("Tidak dapat terhubung ke server");
@@ -214,14 +309,21 @@ function KelasModal({
                     <h3 className="text-lg font-bold text-slate-900">
                         {initial ? "Edit Kelas" : "Tambah Kelas Baru"}
                     </h3>
-                    <button onClick={onClose} className="text-slate-400 hover:text-slate-600">
+
+                    <button
+                        onClick={onClose}
+                        className="text-slate-400 hover:text-slate-600"
+                    >
                         <X size={18} />
                     </button>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-3">
                     <div>
-                        <label className="mb-1 block text-xs font-medium text-slate-600">Nama Kelas</label>
+                        <label className="mb-1 block text-xs font-medium text-slate-600">
+                            Nama Kelas
+                        </label>
+
                         <input
                             value={namaKelas}
                             onChange={(e) => setNamaKelas(e.target.value)}
@@ -230,8 +332,12 @@ function KelasModal({
                             className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 bg-white outline-none focus:border-[#2F5FEA]"
                         />
                     </div>
+
                     <div>
-                        <label className="mb-1 block text-xs font-medium text-slate-600">Jurusan</label>
+                        <label className="mb-1 block text-xs font-medium text-slate-600">
+                            Jurusan
+                        </label>
+
                         <input
                             value={jurusan}
                             onChange={(e) => setJurusan(e.target.value)}
@@ -239,10 +345,12 @@ function KelasModal({
                             className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 bg-white outline-none focus:border-[#2F5FEA]"
                         />
                     </div>
+
                     <div>
                         <label className="mb-1 block text-xs font-medium text-slate-600">
                             Mata Pelajaran (pisahkan pakai koma)
                         </label>
+
                         <input
                             value={mataPelajaran}
                             onChange={(e) => setMataPelajaran(e.target.value)}
@@ -252,7 +360,9 @@ function KelasModal({
                     </div>
 
                     {error && (
-                        <div className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-600">{error}</div>
+                        <div className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-600">
+                            {error}
+                        </div>
                     )}
 
                     <button
