@@ -98,7 +98,7 @@ export default function AssessmentsPage() {
     const pageItems = assessments.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
 
     return (
-        <div className="p-8">
+        <div className="p-4 md:p-8">
             <div className="flex items-center justify-between">
                 <h1 className="text-2xl font-bold text-slate-900">Assessments Management</h1>
                 <p className="text-xs text-slate-400">

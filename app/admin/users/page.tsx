@@ -145,14 +145,14 @@ function UserManagementContent() {
     }
 
     return (
-        <div className="p-8">
+        <div className="p-4 md:p-8">
             {/* breadcrumb */}
             <p className="text-xs text-slate-400">
                 Management <span className="mx-1">›</span>{" "}
                 <span className="text-[#2F5FEA] font-medium">User Management</span>
             </p>
 
-            <div className="mt-1 flex items-center justify-between">
+            <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
                 <h1 className="text-2xl font-bold text-slate-900">
                     Guru, Siswa &amp; Petugas Directory
                 </h1>
@@ -202,14 +202,14 @@ function UserManagementContent() {
             <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
                 {/* table */}
                 <div className="lg:col-span-2 rounded-2xl bg-white shadow-sm">
-                    <div className="flex items-center gap-6 border-b border-slate-100 px-5 pt-4 text-sm">
+                    <div className="flex items-center gap-6 overflow-x-auto whitespace-nowrap border-b border-slate-100 px-5 pt-4 text-sm">
                         {tabs.map((tab) => (
                             <button
                                 key={tab.key}
                                 onClick={() => setActiveTab(tab.key)}
                                 className={`relative pb-3 font-medium transition-colors ${activeTab === tab.key
-                                        ? "text-[#2F5FEA]"
-                                        : "text-slate-400 hover:text-slate-600"
+                                    ? "text-[#2F5FEA]"
+                                    : "text-slate-400 hover:text-slate-600"
                                     }`}
                             >
                                 {tab.label}

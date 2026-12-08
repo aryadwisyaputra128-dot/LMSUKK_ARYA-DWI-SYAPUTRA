@@ -103,7 +103,7 @@ export default function AnalyticsPage() {
         })) || [];
 
     return (
-        <div className="p-8">
+        <div className="p-4 md:p-8">
             <h1 className="text-2xl font-bold text-slate-900">System Reporting</h1>
 
             <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -117,8 +117,8 @@ export default function AnalyticsPage() {
                                     key={r}
                                     onClick={() => setRange(r)}
                                     className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${range === r
-                                            ? "bg-[#2F5FEA] text-white"
-                                            : "text-slate-500 hover:bg-slate-200"
+                                        ? "bg-[#2F5FEA] text-white"
+                                        : "text-slate-500 hover:bg-slate-200"
                                         }`}
                                 >
                                     {r === "daily" ? "Daily" : r === "weekly" ? "Weekly" : "Termly"}

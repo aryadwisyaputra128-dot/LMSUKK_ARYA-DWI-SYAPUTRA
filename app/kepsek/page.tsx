@@ -283,7 +283,7 @@ export default function KepsekDashboardPage() {
     /* ---------------- tampilan ---------------- */
 
     return (
-        <div className="p-8">
+        <div className="p-4 md:p-8">
             <div className="flex items-start justify-between gap-4">
                 <div>
                     <p className="text-xs font-medium text-[#2F5FEA]">Akses hanya-baca</p>

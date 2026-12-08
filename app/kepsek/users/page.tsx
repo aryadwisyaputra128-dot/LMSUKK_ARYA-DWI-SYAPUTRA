@@ -65,7 +65,7 @@ export default function KepsekUsersPage() {
     }, [group]);
 
     return (
-        <div className="p-8">
+        <div className="p-4 md:p-8">
             <p className="text-xs font-medium text-[#2F5FEA]">Akses hanya-baca</p>
             <h1 className="mt-1 text-2xl font-bold text-slate-900">Guru &amp; Siswa</h1>
             <p className="mt-1 text-sm text-slate-500">

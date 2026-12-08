@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpen, ClipboardCheck, CalendarDays, BarChart3 } from "lucide-react";
+import LogoutButton from "@/components/LogoutButton";
 
 const navItems = [
     { href: "/siswa", label: "Mata Pelajaran", icon: BookOpen },
@@ -57,6 +58,10 @@ export default function SiswaSidebar({ name }: { name: string }) {
                         );
                     })}
                 </nav>
+            </div>
+
+            <div className="border-t border-slate-100 px-3 py-4">
+                <LogoutButton label="Keluar" />
             </div>
         </aside>
     );

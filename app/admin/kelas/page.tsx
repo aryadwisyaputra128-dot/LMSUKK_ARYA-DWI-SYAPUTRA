@@ -72,7 +72,7 @@ function KelasManagementContent() {
     }
 
     return (
-        <div className="p-8">
+        <div className="p-4 md:p-8">
             <p className="text-xs text-slate-400">
                 Management <span className="mx-1">›</span>{" "}
                 <span className="text-[#2F5FEA] font-medium">
@@ -80,7 +80,7 @@ function KelasManagementContent() {
                 </span>
             </p>
 
-            <div className="mt-1 flex items-center justify-between">
+            <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
                 <h1 className="text-2xl font-bold text-slate-900">
                     Data Kelas
                 </h1>

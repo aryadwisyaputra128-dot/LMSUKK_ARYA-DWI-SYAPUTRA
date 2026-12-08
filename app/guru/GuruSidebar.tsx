@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutGrid, GraduationCap, Users, ClipboardCheck, LogOut } from "lucide-react";
+import { LayoutGrid, GraduationCap, Users, ClipboardCheck } from "lucide-react";
+import LogoutButton from "@/components/LogoutButton";
 
 const navItems = [
     { href: "/guru", label: "Overview", icon: LayoutGrid },
@@ -60,13 +61,7 @@ export default function GuruSidebar({ name }: { name: string }) {
             </div>
 
             <div className="border-t border-slate-100 px-3 py-4">
-                <button
-                    type="button"
-                    className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-red-500 hover:bg-red-50"
-                >
-                    <LogOut size={18} />
-                    Sign Out
-                </button>
+                <LogoutButton label="Sign Out" />
             </div>
         </aside>
     );
